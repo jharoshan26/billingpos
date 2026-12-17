@@ -15,6 +15,10 @@ type Errors = Partial<Record<string, string>>;
 const FIELD_BASE =
   "w-full rounded-xl border border-sand bg-cream-50 px-3.5 py-3 text-[15px] text-ink outline-none transition-colors focus:border-forest focus:bg-white";
 
+// On the static (GitHub Pages) build there is no /api backend, so the form
+// hands the lead off to WhatsApp instead of posting to the server.
+const STATIC_SITE = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
 export default function DemoForm() {
   const [form, setForm] = useState({
     name: "",
@@ -60,6 +64,26 @@ export default function DemoForm() {
     }
 
     setStatus("sending");
+
+    // Static build: no server to receive the lead — open WhatsApp prefilled.
+    if (STATIC_SITE) {
+      const text =
+        `Hi Pakad, I'd like a demo.\n` +
+        `Name: ${form.name}\n` +
+        `Phone: ${form.phoneCountryCode} ${form.phone}\n` +
+        `Restaurant: ${form.restaurantName}\n` +
+        `City: ${form.city}${form.pincode ? " " + form.pincode : ""}\n` +
+        `Outlets: ${form.outlets}` +
+        (form.role ? `\nRole: ${form.role}` : "");
+      window.open(
+        `https://wa.me/919079257275?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener"
+      );
+      setStatus("done");
+      return;
+    }
+
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -125,10 +149,22 @@ export default function DemoForm() {
               <span className="pop grid h-16 w-16 place-items-center rounded-full bg-forest text-cream-100">
                 <IconCheck size={30} />
               </span>
-              <h3 className="h-display mt-5 text-2xl text-ink">Demo booked 🎉</h3>
+              <h3 className="h-display mt-5 text-2xl text-ink">
+                {STATIC_SITE ? "Almost there 🎉" : "Demo booked 🎉"}
+              </h3>
               <p className="mt-2 max-w-xs text-[15px] text-ink/70">
-                Thanks, {form.name.split(" ")[0] || "there"}! We&apos;ll call you from
-                90792 57275 within one working day.
+                {STATIC_SITE ? (
+                  <>
+                    Thanks, {form.name.split(" ")[0] || "there"}! We&apos;ve opened
+                    WhatsApp with your details — tap send and we&apos;ll reply within
+                    one working day.
+                  </>
+                ) : (
+                  <>
+                    Thanks, {form.name.split(" ")[0] || "there"}! We&apos;ll call you
+                    from 90792 57275 within one working day.
+                  </>
+                )}
               </p>
             </div>
           ) : (
