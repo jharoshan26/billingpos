@@ -52,7 +52,10 @@ export class ExcelSink implements LeadSink {
   readonly name = "excel";
 
   enabled(): boolean {
-    return true; // always on — it is the primary record
+    // Serverless hosts (e.g. Vercel) have a read-only filesystem, so the
+    // workbook can't be persisted there — skip it and let email/CRM deliver
+    // the lead. Locally and on a normal server it stays the primary record.
+    return !process.env.VERCEL;
   }
 
   async send(lead: Lead): Promise<void> {
