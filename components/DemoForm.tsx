@@ -47,6 +47,15 @@ export default function DemoForm() {
       const next: Errors = {};
       for (const [k, v] of Object.entries(fe)) if (v && v[0]) next[k] = v[0];
       setErrors(next);
+      // Bring the first problem field into view and focus it.
+      const firstKey = Object.keys(next)[0];
+      if (firstKey) {
+        const el = document.querySelector<HTMLElement>(
+          `[name="${firstKey}"], [data-field="${firstKey}"]`
+        );
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        el?.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -112,8 +121,8 @@ export default function DemoForm() {
         {/* Right — form card */}
         <div className="rounded-[26px] bg-white p-6 text-ink shadow-2xl sm:p-8">
           {status === "done" ? (
-            <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-forest text-cream-100">
+            <div className="flex min-h-[420px] animate-fadeup flex-col items-center justify-center text-center">
+              <span className="pop grid h-16 w-16 place-items-center rounded-full bg-forest text-cream-100">
                 <IconCheck size={30} />
               </span>
               <h3 className="h-display mt-5 text-2xl text-ink">Demo booked 🎉</h3>
@@ -145,6 +154,9 @@ export default function DemoForm() {
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <Field label="Name *" error={errors.name}>
                   <input
+                    name="name"
+                    autoComplete="name"
+                    aria-invalid={!!errors.name}
                     className={FIELD_BASE}
                     placeholder="Your full name"
                     value={form.name}
@@ -153,7 +165,10 @@ export default function DemoForm() {
                 </Field>
                 <Field label="Email *" error={errors.email}>
                   <input
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    aria-invalid={!!errors.email}
                     className={FIELD_BASE}
                     placeholder="you@restaurant.com"
                     value={form.email}
@@ -164,7 +179,7 @@ export default function DemoForm() {
                 <Field label="Phone number *" error={errors.phone}>
                   <div className="flex gap-2">
                     <select
-                      className={`${FIELD_BASE} w-[84px] flex-none px-2`}
+                      className="w-[84px] flex-none rounded-xl border border-sand bg-cream-50 px-2 py-3 text-[15px] text-ink outline-none transition-colors focus:border-forest focus:bg-white"
                       value={form.phoneCountryCode}
                       onChange={(e) =>
                         set("phoneCountryCode", e.target.value as typeof form.phoneCountryCode)
@@ -178,8 +193,11 @@ export default function DemoForm() {
                       ))}
                     </select>
                     <input
+                      name="phone"
                       inputMode="tel"
-                      className={FIELD_BASE}
+                      autoComplete="tel-national"
+                      aria-invalid={!!errors.phone}
+                      className={`${FIELD_BASE} min-w-0 flex-1`}
                       placeholder="98xxx xxxxx"
                       value={form.phone}
                       onChange={(e) => set("phone", e.target.value)}
@@ -188,6 +206,9 @@ export default function DemoForm() {
                 </Field>
                 <Field label="City *" error={errors.city}>
                   <input
+                    name="city"
+                    autoComplete="address-level2"
+                    aria-invalid={!!errors.city}
                     className={FIELD_BASE}
                     placeholder="Jaipur"
                     value={form.city}
@@ -197,7 +218,10 @@ export default function DemoForm() {
 
                 <Field label="Pincode *" error={errors.pincode}>
                   <input
+                    name="pincode"
                     inputMode="numeric"
+                    autoComplete="postal-code"
+                    aria-invalid={!!errors.pincode}
                     className={FIELD_BASE}
                     placeholder="302017"
                     value={form.pincode}
@@ -206,6 +230,9 @@ export default function DemoForm() {
                 </Field>
                 <Field label="Restaurant name *" error={errors.restaurantName}>
                   <input
+                    name="restaurantName"
+                    autoComplete="organization"
+                    aria-invalid={!!errors.restaurantName}
                     className={FIELD_BASE}
                     placeholder="Brand or outlet name"
                     value={form.restaurantName}
@@ -217,6 +244,8 @@ export default function DemoForm() {
               <div className="mt-4">
                 <Field label="Number of outlets" error={errors.outlets}>
                   <select
+                    name="outlets"
+                    aria-invalid={!!errors.outlets}
                     className={FIELD_BASE}
                     value={form.outlets}
                     onChange={(e) => set("outlets", e.target.value as typeof form.outlets)}
@@ -234,7 +263,7 @@ export default function DemoForm() {
                 <p className="mb-2 text-[13px] font-medium text-ink/70">
                   Your role at the restaurant *
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div data-field="role" className="flex flex-wrap gap-2">
                   {RESTAURANT_ROLES.map((r) => {
                     const on = form.role === r;
                     return (
@@ -243,10 +272,12 @@ export default function DemoForm() {
                         type="button"
                         onClick={() => set("role", r)}
                         aria-pressed={on}
-                        className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition-colors ${
+                        className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition-colors active:scale-95 ${
                           on
                             ? "border-forest bg-forest text-cream-100"
-                            : "border-sand bg-white text-ink hover:border-forest/40"
+                            : errors.role
+                              ? "border-alert bg-white text-ink"
+                              : "border-sand bg-white text-ink hover:border-forest/40"
                         }`}
                       >
                         {r}
@@ -266,9 +297,24 @@ export default function DemoForm() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="btn-primary mt-5 w-full disabled:opacity-60"
+                className="btn-primary mt-5 w-full disabled:cursor-not-allowed disabled:opacity-70"
               >
-                {status === "sending" ? "Booking…" : "Book my free demo"}
+                {status === "sending" ? (
+                  <>
+                    <svg
+                      className="h-[18px] w-[18px] animate-spin"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.3" strokeWidth="3" />
+                      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                    </svg>
+                    Booking…
+                  </>
+                ) : (
+                  "Book my free demo"
+                )}
               </button>
               <p className="mt-3 text-center text-[12.5px] text-ink/50">
                 We&apos;ll call from 90792 57275. Your details stay with us.

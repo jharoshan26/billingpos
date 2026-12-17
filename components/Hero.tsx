@@ -39,9 +39,12 @@ export default function Hero() {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#contact" className="btn-primary">
+            <a href="#contact" className="btn-primary group">
               Book a free demo
-              <IconArrow size={18} />
+              <IconArrow
+                size={18}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </a>
             <a
               href="https://wa.me/919079257275?text=Hi%20Pakad%2C%20I%20want%20a%20demo"
@@ -67,7 +70,7 @@ export default function Hero() {
         </div>
 
         {/* Right — printing receipt + floating alerts */}
-        <div className="relative">
+        <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
           <div className="absolute -right-6 -top-6 hidden h-44 w-44 rounded-full bg-grape-100/70 blur-2xl sm:block" />
           <div className="relative rounded-[28px] border border-sand bg-cream-100 p-5 shadow-[0_24px_60px_-28px_rgba(31,77,58,0.4)]">
             {/* Printer header */}
@@ -130,17 +133,17 @@ export default function Hero() {
           </div>
 
           {/* Floating notification chips */}
-          <div className="animate-chip absolute -right-3 top-10 w-[180px] rounded-2xl border border-sand-200 bg-white p-3 shadow-lg sm:-right-6">
+          <div className="animate-chip absolute right-1 top-20 hidden w-[160px] rounded-2xl border border-sand-200 bg-white p-3 shadow-lg sm:block sm:-right-20 sm:top-[4.75rem] sm:w-[180px] lg:-right-9">
             <p className="font-mono text-[10px] font-semibold tracking-wide text-forest">● KOT SENT</p>
             <p className="mt-0.5 text-[13px] font-semibold text-ink">Kitchen got it in 2 sec</p>
           </div>
-          <div className="animate-chip absolute -right-3 top-[42%] w-[180px] rounded-2xl border border-sand-200 bg-white p-3 shadow-lg sm:-right-8" style={{ animationDelay: "0.25s" }}>
+          <div className="animate-chip absolute top-[42%] hidden w-[180px] rounded-2xl border border-sand-200 bg-white p-3 shadow-lg sm:block sm:-right-8" style={{ animationDelay: "0.25s" }}>
             <p className="font-mono text-[10px] font-semibold tracking-wide text-alert">
               ALERT · MANSAROVAR
             </p>
             <p className="mt-0.5 text-[13px] font-semibold text-ink">Galla ₹1,240 short</p>
           </div>
-          <div className="animate-chip absolute -right-2 bottom-6 w-[190px] rounded-2xl bg-forest p-3 text-cream-100 shadow-lg sm:-right-6" style={{ animationDelay: "0.5s" }}>
+          <div className="animate-chip absolute bottom-4 right-1 w-[170px] rounded-2xl bg-forest p-3 text-cream-100 shadow-lg sm:-right-6 sm:bottom-6 sm:w-[190px]" style={{ animationDelay: "0.5s" }}>
             <p className="font-mono text-[10px] tracking-wide text-cream-100/70">
               10:00 PM · WHATSAPP
             </p>

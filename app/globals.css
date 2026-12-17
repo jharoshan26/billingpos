@@ -8,6 +8,10 @@
 
 html {
   scroll-behavior: smooth;
+  /* Fluid base size: scales gently between phone and large desktop. */
+  font-size: clamp(15px, 0.9rem + 0.25vw, 17px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -15,6 +19,96 @@ body {
   color: #1c2b22;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Safety net: decorative absolute overlays never cause a horizontal scrollbar. */
+  overflow-x: hidden;
+}
+
+/* Snappy taps on touch devices: no 300ms delay, no grey flash. */
+a,
+button,
+[role="button"],
+input,
+select,
+textarea,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Long words (brand names, URLs) wrap instead of forcing horizontal scroll. */
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+/* Anchor jumps (nav links) land below the sticky header, not under it. */
+section[id],
+[id="top"] {
+  scroll-margin-top: 88px;
+}
+
+/* Clear keyboard-focus ring for accessibility. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1f4d3a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Invalid form fields get a clear red border (set via aria-invalid). */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #a8271e;
+}
+
+/* Success checkmark pops in. */
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+}
+
+/* Scroll-reveal: sections fade up as they enter view (set up in ScrollReveal). */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Respect reduced-motion for all the looping decorative animations. */
@@ -37,7 +131,11 @@ body {
     @apply font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-grape;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-200;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-200 active:scale-[0.97];
+  }
+  /* Cards that respond to hover and press. */
+  .interactive {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 active:scale-[0.99];
   }
   .btn-primary {
     @apply btn bg-forest text-cream-100 hover:bg-forest-900 hover:-translate-y-0.5 shadow-sm;

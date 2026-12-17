@@ -12,7 +12,7 @@ function FeatureTile({
   body: string;
 }) {
   return (
-    <div className="rounded-[22px] bg-forest-900/60 p-6 ring-1 ring-cream-100/10">
+    <div className="interactive rounded-[22px] bg-forest-900/60 p-6 ring-1 ring-cream-100/10 hover:ring-cream-100/25">
       <span
         className="flex h-11 w-11 items-center justify-center rounded-xl"
         style={{ background: badge }}
@@ -38,9 +38,9 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* Billing — large cream card */}
-          <div className="rounded-[22px] bg-cream-100 p-6 text-ink lg:col-span-2">
+          <div className="rounded-[22px] bg-cream-100 p-6 text-ink md:col-span-2">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-sm">
                 <span className="eyebrow">Billing</span>

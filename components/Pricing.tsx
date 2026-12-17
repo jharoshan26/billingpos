@@ -57,7 +57,7 @@ export default function Pricing() {
         </div>
 
         {/* Counter */}
-        <div className="mt-8 flex items-center justify-center gap-5">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
           <span className="text-[15px] font-semibold text-ink">How many outlets do you run?</span>
           <div className="flex items-center gap-3">
             <button
@@ -83,9 +83,9 @@ export default function Pricing() {
         </div>
 
         {/* Plans */}
-        <div className="mt-10 grid items-start gap-5 lg:grid-cols-3">
+        <div className="mt-10 grid items-start gap-5 md:grid-cols-3">
           {/* Core */}
-          <div className="card flex flex-col p-6">
+          <div className="card interactive flex flex-col p-6">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-2xl font-extrabold text-ink">Core</h3>
               <span className="font-mono text-[11px] text-ink/40">PLAN 01</span>
@@ -109,7 +109,7 @@ export default function Pricing() {
           </div>
 
           {/* Pro — highlighted */}
-          <div className="relative flex flex-col rounded-[22px] bg-forest p-6 text-cream-100 shadow-xl lg:-mt-3 lg:pb-8">
+          <div className="interactive relative flex flex-col rounded-[22px] bg-forest p-6 text-cream-100 shadow-xl lg:-mt-3 lg:pb-8">
             <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-grape px-3 py-1 text-[11px] font-bold text-white">
               Best value
             </span>
@@ -135,7 +135,7 @@ export default function Pricing() {
           </div>
 
           {/* Enterprise */}
-          <div className="card flex flex-col p-6">
+          <div className="card interactive flex flex-col p-6">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-2xl font-extrabold text-ink">Enterprise</h3>
               <span className="font-mono text-[11px] text-ink/40">PLAN 03</span>

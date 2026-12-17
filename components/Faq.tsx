@@ -74,11 +74,17 @@ export default function Faq() {
                     +
                   </span>
                 </button>
-                {on && (
-                  <p className="animate-fadeup px-5 pb-5 text-[14.5px] leading-relaxed text-cream-100/85">
-                    {f.a}
-                  </p>
-                )}
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-cream-100/85">
+                      {f.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

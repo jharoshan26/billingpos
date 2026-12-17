@@ -48,7 +48,7 @@ export default function SoundFamiliar() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {PAINS.map((p) => (
-            <div key={p.tagLeft} className="card p-6">
+            <div key={p.tagLeft} className="card interactive p-6">
               <div className="flex items-center justify-between font-mono text-[11px]">
                 <span className={`text-ink/50 ${p.strike ? "line-through" : ""}`}>
                   {p.tagLeft}

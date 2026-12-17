@@ -12,6 +12,8 @@ import Faq from "@/components/Faq";
 import About from "@/components/About";
 import DemoForm from "@/components/DemoForm";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
+import MobileCta from "@/components/MobileCta";
 
 export default function Home() {
   return (
@@ -32,6 +34,8 @@ export default function Home() {
         <DemoForm />
       </main>
       <Footer />
+      <ScrollReveal />
+      <MobileCta />
     </>
   );
 }
